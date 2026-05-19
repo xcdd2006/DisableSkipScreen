@@ -52,3 +52,4 @@ hook(method).intercept(chain -> {
 ```
 
 ## License
+GPL-3.0 license
