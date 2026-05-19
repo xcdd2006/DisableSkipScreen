@@ -1,15 +1,54 @@
-# Enable Screenshot (formerly known as Disable FLAG_SECURE)
-Enabling screenshots in apps that normally wouldn\'t allow it, and disabling screenshot(Android 14+) & screen record(Android 15+) detection.
+# Enable Screenshot
 
-**Unofficial LSPosed versions are not supported.**
+A lightweight Xposed module to enable screenshots in apps that normally wouldn't allow it.
 
-## Supported OSes
-- Android 12-16 (Custom ROMs are **not** supported)
-- Xiaomi Hyper OS
-- OPlus OS (Color OS/Realme UI/Oxygen OS)
-- Samsung One UI
+## Features
+
+- **Global Effect**: Works on any app you select
+- **Single Hook Point**: Hooks `SurfaceControl.Transaction.setSkipScreenshot()` only
+- **User Freedom**: Choose which apps to enable screenshot for
+
+## Supported Android Versions
+
+- Android 12 (API 31) and above
+
+## Requirements
+
+- LSPosed Framework (official versions only)
+- Root access
 
 ## Usage
-1. Enable the module
-2. Select **ONLY** recommended apps
-3. Reboot
+
+1. Install the module
+2. Enable it in LSPosed Manager
+3. **Select any apps** you want to enable screenshot for
+4. Reboot your device
+
+## How It Works
+
+The module intercepts `SurfaceControl.Transaction.setSkipScreenshot()` method:
+
+```java
+// Core implementation
+hook(method).intercept(chain -> {
+    var args = chain.getArgs().toArray();
+    args[1] = false;  // Force allow screenshot
+    return chain.proceed(args);
+});
+```
+
+## Configuration
+
+- **No Recommended Apps**: This module has no predefined recommended scope
+- **User Choice**: You can select any app in LSPosed Manager
+- **Dynamic Scope**: `staticScope=false` allows per-app selection
+
+## Build
+
+```bash
+./gradlew assembleDebug
+# or
+./gradlew assembleRelease
+```
+
+## License
