@@ -11,11 +11,11 @@ android {
     buildToolsVersion "36.1.0"
 
     defaultConfig {
-        applicationId "io.github.lsposed.disableflagsecure"
+        applicationId "io.github.lsposed.disableskipscreenshot"
         minSdkVersion 31
         targetSdkVersion 36
         versionCode rootProject.ext.commitCount
-        versionName "5.0.1"
+        versionName "1.0.0"
     }
 
     Properties localProperties = new Properties()
